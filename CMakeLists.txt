@@ -24,4 +24,5 @@ SOAPY_SDR_MODULE_UTIL(
     Dummy_Settings.cpp
     Dummy_Streaming.cpp
     Dummy_Session.cpp
+    Dummy_Clock.cpp
 )

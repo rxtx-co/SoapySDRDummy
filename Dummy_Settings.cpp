@@ -27,6 +27,11 @@
 
 SoapyDummy::SoapyDummy( const SoapySDR::Kwargs &args )
 {
+    // On startup, initialise our epoch to current time, so that
+    // it appears the counter just started counting
+    using namespace std::chrono;
+    const auto now = steady_clock::now();
+    m_time_epoch = duration_cast<nanoseconds>(now.time_since_epoch()).count();
 }
 
 SoapyDummy::~SoapyDummy( void )
