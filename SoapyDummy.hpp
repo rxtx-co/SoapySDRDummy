@@ -29,6 +29,7 @@
 #include <condition_variable>
 #include <SoapySDR/Device.hpp>
 #include <SoapySDR/Logger.hpp>
+#include "CircBufferTimestamp.hpp"
 
 class SoapyDummySession
 {
@@ -178,15 +179,16 @@ class SoapyDummy : public SoapySDR::Device
 
     private:
         struct DummyStream {
-            size_t mtu = 1024;
-            size_t buf_num = 1;
-            std::complex<float> buf[1024];
+            const size_t mtu = 1024;
+            bool active = false;
         };
 
         DummyStream m_rxstream;
         DummyStream m_txstream;
         SoapySDR::Stream* const TX_STREAM = (SoapySDR::Stream*) 0x1;
         SoapySDR::Stream* const RX_STREAM = (SoapySDR::Stream*) 0x2;
+
+        CircularBuffer<std::complex<float> > m_circ_buffer;
 
         SoapyDummySession m_session;
         double m_samplerate = 0;
